@@ -4,17 +4,21 @@
 Writes a single sentence -- the funniest excuse for arriving late to a
 meeting -- to $MAKEFUN_OUTPUT_DIR/entry.txt (fallback: /output/entry.txt).
 Stdlib only, no network, fully deterministic.
+
+The joke: a satnav that thinks the meeting is in 1847 is a bigger absurd
+leap than a magician in a lift -- time travel, not stage magic -- and the
+payoff lands on the last words ("looking for a horse"), with concrete
+detail (the year 1847) and a natural spoken rhythm. No traffic, no alarm.
 """
 
 import os
 import sys
 
 LINE = (
-    # The joke: stuck in a lift with a magician is already absurd, then the
-    # twist flips it -- the latecomer, not the magician, is the one who
-    # vanished. Punchline lands on the last words; no traffic, no alarm.
-    "Sorry I'm late \u2014 I got stuck in a lift with a magician, "
-    "and by the time he finished his act, I was the one who'd disappeared."
+    # Time-travel GPS: the excuse escalates from "wrong turn" to "wrong
+    # century", and the punchline is the latecomer hunting for a horse.
+    "Sorry I'm late \u2014 my GPS insisted the meeting was in 1847, "
+    "so I spent the morning looking for a horse."
 )
 
 
@@ -27,6 +31,9 @@ def main() -> int:
         return 1
     if LINE.count(".") != 1:
         print("line must be exactly one sentence", file=sys.stderr)
+        return 1
+    if not LINE.endswith("."):
+        print("line must end with a full stop", file=sys.stderr)
         return 1
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
